@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CODIMSUR — Ingeniería & Construcción</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+  function ir(id) {
+    document.querySelectorAll('.pg').forEach(function(p) { p.classList.remove('activa'); });
+    var pg = document.getElementById('p-' + id);
+    if (pg) pg.classList.add('activa');
+    document.querySelectorAll('.nl').forEach(function(a) { a.classList.remove('on'); });
+    var nl = document.getElementById('nl-' + id);
+    if (nl) nl.classList.add('on');
+    window.scrollTo({ top: 0 });
+    return false;
+  }
+  function filtrar(btn, cat) {
+    document.querySelectorAll('.fb').forEach(function(b) { b.classList.remove('on'); });
+    btn.classList.add('on');
+    document.querySelectorAll('.pc').forEach(function(c) {
+      c.style.display = (cat === 'todos' || c.dataset.cat === cat) ? 'block' : 'none';
+    });
+  }
+</script>
+<style>
+/* ─────────────────────────────────────────────
+   VARIABLES
+───────────────────────────────────────────── */
+:root {
+  --n:   #0B0F1A;   /* negro azulado */
+  --a:   #1A2B5E;   /* azul oscuro */
+  --am:  #2B3F8A;   /* azul medio */
+  --ac:  #3D5FC4;   /* azul claro / acento */
+  --g1:  #4A5568;   /* gris oscuro */
+  --g2:  #718096;   /* gris medio */
+  --g3:  #A0AEC0;   /* gris claro */
+  --g4:  #E2E8F0;   /* gris borde */
+  --g5:  #F7F8FA;   /* gris fondo */
+  --w:   #FFFFFF;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans:  'Geist', system-ui, sans-serif;
+}
+
+/* ─────────────────────────────────────────────
+   RESET
+───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  font-family: var(--sans);
+  background: var(--w);
+  color: var(--n);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+button { font-family: var(--sans); cursor: pointer; }
+
+/* ─────────────────────────────────────────────
+   PÁGINAS
+───────────────────────────────────────────── */
+.pg { display: none; min-height: 100vh; padding-top: 64px; }
+.pg.activa { display: block; }
+
+/* ─────────────────────────────────────────────
+   NAVBAR
+───────────────────────────────────────────── */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  height: 64px; background: var(--w);
+  border-bottom: 1px solid var(--g4);
+  display: flex; align-items: center;
+}
+.nav-in {
+  width: 100%; max-width: 1320px; margin: 0 auto;
+  padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo { cursor: pointer; display: flex; align-items: center; gap: 0.75rem; }
+.logo-mark {
+  width: 32px; height: 32px; background: var(--a);
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-mark span {
+  font-family: var(--serif); font-size: 1rem;
+  color: var(--w); font-style: italic; line-height: 1;
+}
+.logo-txt {}
+.logo-n {
+  font-size: 0.88rem; font-weight: 600; color: var(--n);
+  letter-spacing: 0.04em; line-height: 1.1;
+}
+.logo-s {
+  font-size: 0.58rem; color: var(--g2); letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.nav-menu { display: flex; align-items: center; gap: 0; list-style: none; }
+.nl {
+  display: block; padding: 0.35rem 0.75rem;
+  font-size: 0.75rem; font-weight: 400; color: var(--g2);
+  letter-spacing: 0.02em; transition: color 0.15s;
+  border: none; background: none; font-family: var(--sans);
+}
+.nl:hover { color: var(--n); }
+.nl.on { color: var(--ac); font-weight: 500; }
+.nav-btn {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em;
+  color: var(--w); background: var(--a);
+  border: none; padding: 0.55rem 1.25rem;
+  transition: background 0.15s;
+}
+.nav-btn:hover { background: var(--am); }
+
+/* ─────────────────────────────────────────────
+   UTILIDADES
+───────────────────────────────────────────── */
+.mx { max-width: 1320px; margin: 0 auto; padding: 0 2rem; }
+.mx-sm { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+
+.cap {
+  font-size: 0.62rem; font-weight: 600; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--ac);
+}
+.tit-xl {
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  font-weight: 400; line-height: 1.05;
+  color: var(--n); letter-spacing: -0.02em;
+}
+.tit-xl em { font-style: italic; color: var(--ac); }
+.tit-lg {
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  font-weight: 400; line-height: 1.1;
+  color: var(--n); letter-spacing: -0.015em;
+}
+.tit-md {
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+  font-weight: 400; line-height: 1.2; color: var(--n);
+}
+.txt {
+  font-size: 0.9rem; line-height: 1.85;
+  color: var(--g1); font-weight: 300;
+}
+.txt + .txt { margin-top: 0.85rem; }
+
+/* Divisor */
+.div-line { height: 1px; background: var(--g4); }
+
+/* Botones */
+.b-solid {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--a); color: var(--w);
+  border: 1px solid var(--a);
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em;
+  padding: 0.75rem 1.75rem; transition: background 0.15s;
+}
+.b-solid:hover { background: var(--am); border-color: var(--am); }
+.b-border {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: transparent; color: var(--n);
+  border: 1px solid var(--g4);
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em;
+  padding: 0.75rem 1.75rem; transition: border-color 0.15s, color 0.15s;
+}
+.b-border:hover { border-color: var(--n); }
+.b-txt {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: none; border: none; padding: 0;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em;
+  color: var(--ac); font-family: var(--sans);
+  transition: color 0.15s;
+}
+.b-txt:hover { color: var(--a); }
+
+/* Imagen placeholder */
+.iph {
+  width: 100%; height: 100%;
+  background: var(--g5);
+  display: flex; align-items: center; justify-content: center;
+}
+.iph-t {
+  font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--g3); border: 1px solid var(--g4); padding: 0.3rem 0.7rem;
+}
+
+/* Breadcrumb */
+.bc {
+  display: flex; align-items: center; gap: 0.4rem; margin-top: 1.5rem;
+  font-size: 0.68rem; color: var(--g3); letter-spacing: 0.04em;
+}
+.bc-l { color: var(--g2); cursor: pointer; }
+.bc-l:hover { color: var(--ac); }
+
+/* Banner interior */
+.banner {
+  padding: 4.5rem 2rem 3.5rem;
+  border-bottom: 1px solid var(--g4);
+  background: var(--w);
+}
+.banner .tit-lg { margin: 0.6rem 0 0.4rem; }
+
+/* Badge demo */
+.badge {
+  position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 9999;
+  background: var(--a); color: var(--w);
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; padding: 0.4rem 0.9rem;
+}
+
+/* ─────────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────────── */
+.footer {
+  background: var(--n); color: rgba(255,255,255,0.45);
+  padding: 4rem 2rem 2rem;
+}
+.footer-g {
+  max-width: 1320px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+  padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.f-brand .fn { font-size: 0.88rem; font-weight: 600; color: var(--w); margin-bottom: 0.2rem; }
+.f-brand .fs2 {
+  font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--ac); margin-bottom: 1.25rem;
+}
+.f-brand p { font-size: 0.78rem; line-height: 1.7; max-width: 260px; }
+.f-col h5 {
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 0.18em;
+  text-transform: uppercase; color: rgba(255,255,255,0.5);
+  margin-bottom: 1.25rem; padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.f-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+.f-col ul li a {
+  font-size: 0.78rem; color: rgba(255,255,255,0.35);
+  transition: color 0.15s; cursor: pointer;
+}
+.f-col ul li a:hover { color: rgba(255,255,255,0.8); }
+.footer-bot {
+  max-width: 1320px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 2rem; font-size: 0.68rem;
+}
+.f-iso { display: flex; gap: 0.5rem; }
+.f-iso span {
+  font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,0.1); padding: 0.2rem 0.55rem;
+  color: rgba(255,255,255,0.25);
+}
+
+/* ─────────────────────────────────────────────
+   INICIO — HERO
+───────────────────────────────────────────── */
+.hero {
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 64px);
+  border-bottom: 1px solid var(--g4);
+}
+.hero-l {
+  padding: 5rem 4rem 5rem 2rem;
+  display: flex; flex-direction: column; justify-content: center;
+  border-right: 1px solid var(--g4);
+  max-width: 660px; margin-left: auto; width: 100%;
+}
+.hero-l .cap { margin-bottom: 1.5rem; }
+.hero-l .tit-xl { margin-bottom: 2rem; }
+.hero-l .txt { max-width: 400px; margin-bottom: 2.5rem; }
+.hero-btns { display: flex; gap: 0.75rem; align-items: center; }
+.hero-r {
+  display: grid; grid-template-rows: 1fr auto;
+}
+.hero-img { overflow: hidden; }
+.hero-img .iph { background: var(--g5); }
+.hero-nums {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--g4);
+}
+.hnum {
+  padding: 1.75rem 1.5rem;
+  border-right: 1px solid var(--g4);
+  display: flex; flex-direction: column; gap: 0.2rem;
+}
+.hnum:last-child { border-right: none; }
+.hnum-n {
+  font-family: var(--serif); font-size: 2rem;
+  color: var(--n); line-height: 1;
+}
+.hnum-n sup { font-size: 1rem; color: var(--ac); }
+.hnum-l {
+  font-size: 0.65rem; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--g2);
+}
+
+/* Clientes */
+.clientes {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--g4);
+  display: flex; align-items: center; gap: 3rem;
+  max-width: 1320px; margin: 0 auto; width: 100%;
+}
+.cl-lbl {
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--g3); white-space: nowrap;
+  padding-right: 3rem; border-right: 1px solid var(--g4);
+}
+.cl-lista { display: flex; gap: 2.5rem; align-items: center; flex-wrap: wrap; }
+.cl-n {
+  font-size: 0.78rem; color: var(--g3); font-weight: 400;
+  transition: color 0.15s;
+}
+.cl-n:hover { color: var(--g1); }
+
+/* Servicios inicio */
+.srv-sec { padding: 6rem 2rem; background: var(--w); border-bottom: 1px solid var(--g4); }
+.srv-head {
+  max-width: 1320px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 1px solid var(--g4);
+}
+.srv-grid {
+  max-width: 1320px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  border: 1px solid var(--g4);
+}
+.svc {
+  padding: 3rem; border-right: 1px solid var(--g4);
+  position: relative;
+}
+.svc:last-child { border-right: none; }
+.svc-n {
+  font-size: 0.62rem; font-weight: 600; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--g3); margin-bottom: 2rem;
+}
+.svc-tit {
+  font-family: var(--serif); font-size: 1.6rem;
+  color: var(--n); margin-bottom: 1rem; line-height: 1.15;
+}
+.svc-desc { font-size: 0.85rem; line-height: 1.8; color: var(--g1); margin-bottom: 2rem; }
+.svc-items { display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 2rem; }
+.svc-item {
+  display: flex; align-items: flex-start; gap: 0.6rem;
+  font-size: 0.78rem; color: var(--g1);
+}
+.svc-chk { color: var(--ac); flex-shrink: 0; font-size: 0.7rem; margin-top: 2px; }
+.svc-num-bg {
+  position: absolute; bottom: 1rem; right: 1.5rem;
+  font-family: var(--serif); font-size: 5rem; color: var(--g5);
+  line-height: 1; pointer-events: none; user-select: none;
+}
+
+/* Proyectos inicio */
+.proy-sec { padding: 6rem 2rem; background: var(--g5); border-bottom: 1px solid var(--g4); }
+.proy-head {
+  max-width: 1320px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--g4);
+}
+.proy-grid-3 {
+  max-width: 1320px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: var(--g4);
+}
+.pci {
+  background: var(--w); overflow: hidden; cursor: pointer;
+  transition: background 0.15s;
+}
+.pci:hover { background: var(--g5); }
+.pci-img {
+  height: 200px; overflow: hidden; position: relative;
+}
+.pci-img-bg {
+  width: 100%; height: 100%;
+  transition: transform 0.4s ease;
+}
+.pci:hover .pci-img-bg { transform: scale(1.03); }
+.pci-cat {
+  position: absolute; top: 0; left: 0;
+  background: var(--a); color: var(--w);
+  font-size: 0.55rem; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; padding: 0.3rem 0.65rem;
+}
+.pci-body { padding: 1.5rem; }
+.pci-nm {
+  font-family: var(--serif); font-size: 0.95rem;
+  color: var(--n); line-height: 1.4; margin-bottom: 0.75rem;
+}
+.pci-meta {
+  font-size: 0.68rem; color: var(--g3);
+  padding-top: 0.65rem; border-top: 1px solid var(--g4);
+  display: flex; gap: 1rem;
+}
+
+/* Colores de proyectos placeholders */
+.bg-p1 { background: linear-gradient(155deg, #c5cfd8 0%, #a0b2c0 100%); }
+.bg-p2 { background: linear-gradient(155deg, #c5d0c5 0%, #a0b8a0 100%); }
+.bg-p3 { background: linear-gradient(155deg, #d0c8c0 0%, #b8a898 100%); }
+.bg-p4 { background: linear-gradient(155deg, #c8c5d0 0%, #a8a0b8 100%); }
+.bg-p5 { background: linear-gradient(155deg, #c5c8d0 0%, #a0a8b8 100%); }
+.bg-p6 { background: linear-gradient(155deg, #c8d0c5 0%, #a8b8a0 100%); }
+
+/* CTA */
+.cta-sec {
+  padding: 5rem 2rem;
+  background: var(--a);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 3rem;
+}
+.cta-sec h2 {
+  font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2.5rem);
+  color: var(--w); font-weight: 400; line-height: 1.2;
+  letter-spacing: -0.01em; max-width: 520px;
+}
+.cta-sec h2 em { font-style: italic; color: rgba(255,255,255,0.6); }
+.cta-btns { display: flex; gap: 0.75rem; flex-shrink: 0; }
+.b-w {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--w); color: var(--a);
+  border: 1px solid var(--w);
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em;
+  padding: 0.75rem 1.75rem; transition: background 0.15s;
+}
+.b-w:hover { background: var(--g5); }
+.b-w-border {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: transparent; color: var(--w);
+  border: 1px solid rgba(255,255,255,0.3);
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em;
+  padding: 0.75rem 1.75rem; transition: border-color 0.15s;
+}
+.b-w-border:hover { border-color: rgba(255,255,255,0.7); }
+
+/* ─────────────────────────────────────────────
+   NOSOTROS
+───────────────────────────────────────────── */
+.nos-sec {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--g4);
+}
+.nos-img { min-height: 520px; position: relative; overflow: hidden; }
+.nos-img .iph { background: linear-gradient(155deg, #d0d8e0 0%, #b0bcc8 100%); height: 100%; }
+.nos-txt {
+  padding: 5rem 3.5rem 5rem 4rem;
+  display: flex; flex-direction: column; justify-content: center;
+  border-left: 1px solid var(--g4);
+}
+.nos-txt .cap { margin-bottom: 1rem; }
+.nos-txt .tit-lg { margin-bottom: 1.5rem; }
+.nos-txt .txt + .txt { margin-top: 0.85rem; }
+
+.nos-vision-sec {
+  background: var(--g5);
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--g4);
+}
+.nos-vision-txt {
+  padding: 5rem 4rem 5rem 3.5rem;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.nos-vision-txt .cap { margin-bottom: 1rem; }
+.nos-vision-txt .tit-lg { margin-bottom: 1.5rem; }
+.nos-vision-img { min-height: 460px; border-left: 1px solid var(--g4); }
+.nos-vision-img .iph { background: linear-gradient(155deg, #c8d4c8 0%, #a0b4a0 100%); height: 100%; }
+
+/* Valores */
+.nos-vals {
+  padding: 5rem 2rem; background: var(--w); border-bottom: 1px solid var(--g4);
+}
+.nos-vals-head {
+  max-width: 1320px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 1px solid var(--g4);
+}
+.vals-grid {
+  max-width: 1320px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  border: 1px solid var(--g4);
+}
+.val {
+  padding: 2.5rem 2rem;
+  border-right: 1px solid var(--g4);
+}
+.val:last-child { border-right: none; }
+.val-n {
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--ac); margin-bottom: 1.25rem;
+}
+.val-tit {
+  font-family: var(--serif); font-size: 1.1rem;
+  color: var(--n); margin-bottom: 0.65rem;
+}
+.val-desc { font-size: 0.78rem; line-height: 1.75; color: var(--g1); }
+
+/* Campañas */
+.camp-sec { padding: 5rem 2rem; background: var(--g5); border-bottom: 1px solid var(--g4); }
+.camp-head {
+  max-width: 1320px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--g4);
+}
+.camp-grid {
+  max-width: 1320px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  background: var(--g4);
+}
+.camp-item { aspect-ratio: 1; overflow: hidden; position: relative; }
+.camp-bg { width: 100%; height: 100%; transition: transform 0.4s ease; }
+.camp-item:hover .camp-bg { transform: scale(1.03); }
+.camp-ov {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(11,15,26,0.65) 0%, transparent 55%);
+}
+.camp-lbl {
+  position: absolute; bottom: 1rem; left: 1rem;
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: rgba(255,255,255,0.85);
+}
+.cb1 { background: linear-gradient(155deg, #c8a8a8 0%, #a08080 100%); }
+.cb2 { background: linear-gradient(155deg, #c8b8a0 0%, #a09070 100%); }
+.cb3 { background: linear-gradient(155deg, #a8b8c8 0%, #809090 100%); }
+.cb4 { background: linear-gradient(155deg, #a8c0a8 0%, #809080 100%); }
+
+/* ─────────────────────────────────────────────
+   PROYECTOS — PÁGINA COMPLETA
+───────────────────────────────────────────── */
+.pfiltros {
+  background: var(--w); border-bottom: 1px solid var(--g4);
+  padding: 0 2rem;
+}
+.pfiltros-in {
+  max-width: 1320px; margin: 0 auto;
+  display: flex; align-items: center;
+}
+.fb {
+  padding: 1rem 1rem; background: none; border: none;
+  border-bottom: 2px solid transparent;
+  font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--g2);
+  transition: color 0.15s, border-color 0.15s;
+  font-family: var(--sans); margin-right: 0.25rem;
+}
+.fb:hover { color: var(--n); }
+.fb.on { color: var(--ac); border-bottom-color: var(--ac); font-weight: 600; }
+
+.pgaleria {
+  padding: 3rem 2rem; background: var(--g5);
+}
+.pgrid {
+  max-width: 1320px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: var(--g4);
+}
+.pc {
+  background: var(--w); overflow: hidden; cursor: pointer;
+  transition: background 0.15s;
+}
+.pc:hover { background: var(--g5); }
+.pc-img {
+  height: 220px; overflow: hidden; position: relative;
+}
+.pc-img-bg {
+  width: 100%; height: 100%;
+  transition: transform 0.4s ease;
+}
+.pc:hover .pc-img-bg { transform: scale(1.03); }
+.pc-cat-tag {
+  position: absolute; top: 0; left: 0;
+  background: var(--a); color: var(--w);
+  font-size: 0.55rem; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; padding: 0.3rem 0.65rem;
+}
+.pc-body { padding: 1.75rem; }
+.pc-nm {
+  font-family: var(--serif); font-size: 1rem;
+  color: var(--n); line-height: 1.4; margin-bottom: 0.65rem;
+}
+.pc-desc { font-size: 0.78rem; line-height: 1.7; color: var(--g1); margin-bottom: 1rem; }
+.pc-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.ptag {
+  font-size: 0.58rem; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--g2);
+  border: 1px solid var(--g4); padding: 0.2rem 0.5rem;
+}
+
+/* ─────────────────────────────────────────────
+   SERVICIOS — PÁGINA COMPLETA
+───────────────────────────────────────────── */
+.srv-intro-sec {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--g4);
+}
+.srv-intro-img { min-height: 460px; border-right: 1px solid var(--g4); }
+.srv-intro-img .iph { background: linear-gradient(155deg, #c8d4d8 0%, #a0b4bc 100%); height: 100%; }
+.srv-intro-txt {
+  padding: 5rem 3.5rem 5rem 4rem;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.srv-intro-txt .cap { margin-bottom: 1rem; }
+.srv-intro-txt .tit-lg { margin-bottom: 1.5rem; }
+
+.srv-det { padding: 5rem 2rem; background: var(--g5); }
+.srv-blk {
+  max-width: 1320px; margin: 0 auto;
+  display: grid; grid-template-columns: 220px 1fr; gap: 5rem;
+  padding: 4rem 0; border-bottom: 1px solid var(--g4);
+  align-items: start;
+}
+.srv-blk:first-child { padding-top: 0; }
+.srv-blk:last-child { border-bottom: none; padding-bottom: 0; }
+.sblk-h {}
+.sblk-num {
+  font-family: var(--serif); font-size: 4rem;
+  color: var(--g4); line-height: 1; margin-bottom: 0.5rem;
+}
+.sblk-nom {
+  font-family: var(--serif); font-size: 1.25rem;
+  color: var(--n); margin-bottom: 0.25rem;
+}
+.sblk-cat { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ac); }
+.sblk-body .txt { margin-bottom: 0.85rem; }
+.sblk-items {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1.5rem;
+}
+.sblk-item {
+  display: flex; gap: 0.6rem; font-size: 0.78rem;
+  color: var(--g1); align-items: flex-start;
+}
+.sblk-chk { color: var(--ac); flex-shrink: 0; font-size: 0.65rem; margin-top: 2px; }
+
+/* ─────────────────────────────────────────────
+   SISTEMAS DE GESTIÓN
+───────────────────────────────────────────── */
+.sg-intro-sec {
+  padding: 5rem 2rem; background: var(--w);
+  border-bottom: 1px solid var(--g4);
+}
+.sg-intro-grid {
+  max-width: 1320px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+  align-items: center;
+}
+.sg-intro-t .cap { margin-bottom: 1rem; }
+.sg-intro-t .tit-lg { margin-bottom: 1.5rem; }
+.sg-iso-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.sg-iso-row {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1.25rem 1.5rem; border: 1px solid var(--g4);
+  transition: border-color 0.15s;
+}
+.sg-iso-row:hover { border-color: var(--ac); }
+.sg-iso-ico { font-size: 1.5rem; flex-shrink: 0; }
+.sg-iso-row h5 { font-size: 0.88rem; font-weight: 600; color: var(--n); margin-bottom: 0.15rem; }
+.sg-iso-row p { font-size: 0.72rem; color: var(--g2); }
+
+.sg-certs-sec {
+  padding: 5rem 2rem; background: var(--g5);
+  border-bottom: 1px solid var(--g4);
+}
+.sg-sec-head {
+  max-width: 1320px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--g4);
+}
+.sg-certs-grid {
+  max-width: 1320px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  background: var(--g4); margin-bottom: 3.5rem;
+}
+.sg-crd {
+  background: var(--w); overflow: hidden; transition: background 0.15s;
+}
+.sg-crd:hover { background: var(--g5); }
+.sg-crd-top {
+  height: 120px; background: var(--g5); border-bottom: 1px solid var(--g4);
+  display: flex; align-items: center; justify-content: center;
+}
+.sg-crd-ico { font-size: 2.5rem; }
+.sg-crd-body { padding: 1.5rem; }
+.sg-crd-tit { font-size: 0.88rem; font-weight: 600; color: var(--n); margin-bottom: 0.15rem; }
+.sg-crd-emp { font-size: 0.62rem; color: var(--ac); letter-spacing: 0.08em; margin-bottom: 0.75rem; }
+.sg-crd-desc { font-size: 0.72rem; line-height: 1.6; color: var(--g1); margin-bottom: 1rem; }
+.sg-crd-dl {
+  font-size: 0.62rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ac);
+  background: none; border: none; padding: 0;
+  font-family: var(--sans); transition: color 0.15s;
+}
+.sg-crd-dl:hover { color: var(--a); }
+
+.sg-pols-grid {
+  max-width: 1320px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  background: var(--g4);
+}
+.pol {
+  background: var(--w); padding: 2rem 2.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+  transition: background 0.15s;
+}
+.pol:hover { background: var(--g5); }
+.pol h4 { font-size: 0.88rem; font-weight: 600; color: var(--n); margin-bottom: 0.2rem; }
+.pol p { font-size: 0.72rem; color: var(--g2); }
+
+/* ─────────────────────────────────────────────
+   CONTACTO
+───────────────────────────────────────────── */
+.ct-sec { padding: 5rem 2rem; background: var(--w); }
+.ct-grid {
+  max-width: 1320px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1.5fr; gap: 6rem;
+}
+.ct-l .cap { margin-bottom: 1rem; }
+.ct-l .tit-lg { margin-bottom: 1.5rem; }
+.ct-l .txt { margin-bottom: 2.5rem; }
+.ct-items { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 2.5rem; }
+.ct-it { display: flex; gap: 1rem; align-items: flex-start; }
+.ct-ico {
+  width: 40px; height: 40px; background: var(--a);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+}
+.ct-ilbl {
+  font-size: 0.58rem; font-weight: 600; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--ac); margin-bottom: 0.2rem;
+}
+.ct-ival { font-size: 0.82rem; color: var(--g1); line-height: 1.5; }
+.ct-iso-blk { padding-top: 2rem; border-top: 1px solid var(--g4); }
+.ct-iso-blk p { font-size: 0.68rem; color: var(--g3); margin-bottom: 0.65rem; }
+.ct-chips { display: flex; gap: 0.4rem; }
+.ct-chip {
+  font-size: 0.58rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--g1);
+  border: 1px solid var(--g4); padding: 0.25rem 0.6rem;
+}
+
+.ct-form { background: var(--g5); border: 1px solid var(--g4); padding: 2.5rem; }
+.ctf-tit { font-family: var(--serif); font-size: 1.4rem; color: var(--n); margin-bottom: 0.25rem; }
+.ctf-sub { font-size: 0.72rem; color: var(--g2); margin-bottom: 2rem; }
+.f-sep { height: 1px; background: var(--g4); margin-bottom: 2rem; }
+.fl { display: block; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--g1); margin-bottom: 0.45rem; }
+.frow { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.fg { margin-bottom: 1rem; }
+.fi, .fsl, .fta {
+  width: 100%; background: var(--w); border: 1px solid var(--g4);
+  color: var(--n); font-family: var(--sans); font-size: 0.85rem;
+  font-weight: 300; padding: 0.75rem 0.9rem; outline: none;
+  transition: border-color 0.15s; -webkit-appearance: none;
+}
+.fi:focus, .fsl:focus, .fta:focus { border-color: var(--ac); }
+.fi::placeholder, .fta::placeholder { color: var(--g3); }
+.fta { resize: none; height: 110px; }
+.fsl option { background: var(--w); }
+.f-nota { font-size: 0.68rem; color: var(--g3); margin-bottom: 1.5rem; line-height: 1.5; }
+.btn-enviar {
+  width: 100%; background: var(--a); color: var(--w);
+  border: none; padding: 0.9rem 2rem;
+  font-family: var(--sans); font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  transition: background 0.15s;
+  display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+}
+.btn-enviar:hover { background: var(--am); }
+</style>
+</head>
+<body>
+
+<div class="badge">Demo 4 — Minimalista Sobrio</div>
+
+<!-- NAVBAR -->
+<nav id="nav">
+  <div class="nav-in">
+    <div class="logo" onclick="ir('inicio')">
+      <div class="logo-mark"><span>C</span></div>
+      <div class="logo-txt">
+        <div class="logo-n">CODIMSUR</div>
+        <div class="logo-s">Ingeniería & Construcción</div>
+      </div>
+    </div>
+    <ul class="nav-menu">
+      <li><button class="nl" id="nl-inicio"    onclick="ir('inicio')">Inicio</button></li>
+      <li><button class="nl" id="nl-nosotros"  onclick="ir('nosotros')">Nosotros</button></li>
+      <li><button class="nl" id="nl-proyectos" onclick="ir('proyectos')">Proyectos</button></li>
+      <li><button class="nl" id="nl-servicios" onclick="ir('servicios')">Servicios</button></li>
+      <li><button class="nl" id="nl-sistemas"  onclick="ir('sistemas')">Sistemas de gestión</button></li>
+      <li><button class="nl" id="nl-contacto"  onclick="ir('contacto')">Contacto</button></li>
+    </ul>
+    <button class="nav-btn" onclick="ir('contacto')">Solicitar cotización</button>
+  </div>
+</nav>
+
+<!-- =============================================
+     INICIO
+============================================= -->
+<div id="p-inicio" class="pg activa">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-l">
+      <span class="cap">Empresa contratista especializada</span>
+      <h1 class="tit-xl">
+        Construimos<br>con <em>excelencia.</em>
+      </h1>
+      <p class="txt">Especialistas en el desarrollo de proyectos de construcción e ingeniería para empresas líderes del sector público y privado, con más de 25 años de trayectoria en el Perú.</p>
+      <div class="hero-btns">
+        <button class="b-solid" onclick="ir('proyectos')">Ver proyectos →</button>
+        <button class="b-border" onclick="ir('contacto')">Contáctenos</button>
+      </div>
+    </div>
+    <div class="hero-r">
+      <div class="hero-img"><div class="iph" style="height:100%;"><span class="iph-t">Foto principal de obra</span></div></div>
+      <div class="hero-nums">
+        <div class="hnum"><div class="hnum-n">25<sup>+</sup></div><div class="hnum-l">Años de exp.</div></div>
+        <div class="hnum"><div class="hnum-n">200<sup>+</sup></div><div class="hnum-l">Proyectos</div></div>
+        <div class="hnum"><div class="hnum-n" style="font-size:1.4rem;">ISO</div><div class="hnum-l">Certificados</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clientes -->
+  <div style="border-bottom:1px solid var(--g4);">
+    <div class="clientes">
+      <span class="cl-lbl">Clientes</span>
+      <div class="cl-lista">
+        <span class="cl-n">Electro Sur Este</span>
+        <span class="cl-n">UNSA</span>
+        <span class="cl-n">Gobierno Regional</span>
+        <span class="cl-n">SEAL Arequipa</span>
+        <span class="cl-n">Municipalidades</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Servicios -->
+  <section class="srv-sec">
+    <div class="srv-head">
+      <div>
+        <span class="cap">Lo que hacemos</span>
+        <h2 class="tit-lg" style="margin-top:0.5rem;">Servicios</h2>
+      </div>
+      <button class="b-border" onclick="ir('servicios')">Ver detalle completo →</button>
+    </div>
+    <div class="srv-grid">
+      <div class="svc">
+        <div class="svc-num-bg">01</div>
+        <div class="svc-n">Servicio 01</div>
+        <div class="svc-tit">Obras Civiles</div>
+        <p class="svc-desc">Ejecución de obras de construcción civil de gran envergadura: edificaciones educativas, infraestructura vial, obras de saneamiento y habilitación urbana para el sector público y privado.</p>
+        <div class="svc-items">
+          <div class="svc-item"><span class="svc-chk">✓</span>Edificaciones educativas y de salud</div>
+          <div class="svc-item"><span class="svc-chk">✓</span>Infraestructura vial y saneamiento</div>
+          <div class="svc-item"><span class="svc-chk">✓</span>Habilitaciones urbanas</div>
+          <div class="svc-item"><span class="svc-chk">✓</span>Supervisión técnica especializada</div>
+        </div>
+        <button class="b-txt" onclick="ir('servicios')">Ver servicio completo →</button>
+      </div>
+      <div class="svc">
+        <div class="svc-num-bg">02</div>
+        <div class="svc-n">Servicio 02</div>
+        <div class="svc-tit">Electrificaciones</div>
+        <p class="svc-desc">Instalación y puesta en operación de redes eléctricas de media y baja tensión, subestaciones de transformación, iluminación pública y electrificación de localidades rurales.</p>
+        <div class="svc-items">
+          <div class="svc-item"><span class="svc-chk">✓</span>Redes de media y baja tensión</div>
+          <div class="svc-item"><span class="svc-chk">✓</span>Subestaciones de transformación</div>
+          <div class="svc-item"><span class="svc-chk">✓</span>Electrificación rural</div>
+          <div class="svc-item"><span class="svc-chk">✓</span>Iluminación pública</div>
+        </div>
+        <button class="b-txt" onclick="ir('servicios')">Ver servicio completo →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proyectos recientes -->
+  <section class="proy-sec">
+    <div class="proy-head">
+      <div>
+        <span class="cap">Portafolio</span>
+        <h2 class="tit-lg" style="margin-top:0.5rem;">Proyectos recientes</h2>
+      </div>
+      <button class="b-border" onclick="ir('proyectos')">Ver todos los proyectos →</button>
+    </div>
+    <div class="proy-grid-3">
+      <div class="pci" onclick="ir('proyectos')">
+        <div class="pci-img"><div class="pci-img-bg bg-p1"><div class="iph"><span class="iph-t">Imagen</span></div></div><div class="pci-cat">Obras civiles</div></div>
+        <div class="pci-body">
+          <div class="pci-nm">Mejoramiento del Comedor Universitario — UNSA Arequipa</div>
+          <div class="pci-meta"><span>📍 Arequipa</span><span>Sector educativo</span></div>
+        </div>
+      </div>
+      <div class="pci" onclick="ir('proyectos')">
+        <div class="pci-img"><div class="pci-img-bg bg-p2"><div class="iph"><span class="iph-t">Imagen</span></div></div><div class="pci-cat">Electrificación</div></div>
+        <div class="pci-body">
+          <div class="pci-nm">Renovación LMT y RP TA-06 — Tamburco, Sotapa</div>
+          <div class="pci-meta"><span>📍 Apurímac</span><span>Media tensión</span></div>
+        </div>
+      </div>
+      <div class="pci" onclick="ir('proyectos')">
+        <div class="pci-img"><div class="pci-img-bg bg-p3"><div class="iph"><span class="iph-t">Imagen</span></div></div><div class="pci-cat">Electrificación</div></div>
+        <div class="pci-body">
+          <div class="pci-nm">Mejoramiento Nivel de Tensión 10kV a 22.9kV — Cayma</div>
+          <div class="pci-meta"><span>📍 Arequipa</span><span>Alta tensión</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-sec">
+    <h2>Construimos confianza.<br><em>Creamos futuro.</em></h2>
+    <div class="cta-btns">
+      <button class="b-w" onclick="ir('proyectos')">Ver portafolio →</button>
+      <button class="b-w-border" onclick="ir('contacto')">Contáctenos</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-g">
+      <div class="f-brand"><div class="fn">CODIMSUR</div><div class="fs2">Ingeniería & Construcción</div><p>Empresa contratista especializada en el desarrollo de proyectos de construcción e ingeniería para empresas líderes del sector.</p></div>
+      <div class="f-col"><h5>Páginas</h5><ul><li><a onclick="ir('inicio')">Inicio</a></li><li><a onclick="ir('nosotros')">Nosotros</a></li><li><a onclick="ir('proyectos')">Proyectos</a></li><li><a onclick="ir('servicios')">Servicios</a></li><li><a onclick="ir('sistemas')">Sistemas de gestión</a></li></ul></div>
+      <div class="f-col"><h5>Servicios</h5><ul><li><a>Obras civiles</a></li><li><a>Electrificaciones</a></li><li><a onclick="ir('sistemas')">Certificaciones ISO</a></li></ul></div>
+      <div class="f-col"><h5>Contacto</h5><ul><li><a>Arequipa, Perú</a></li><li><a>+51 XXX XXX XXX</a></li><li><a>contacto@codimsur.net</a></li></ul></div>
+    </div>
+    <div class="footer-bot"><span>© 2025 Codimsur S.R.L. — Todos los derechos reservados</span><div class="f-iso"><span>ISO 14001:2015</span><span>ISO 37001:2016</span></div></div>
+  </footer>
+</div>
+
+<!-- =============================================
+     NOSOTROS
+============================================= -->
+<div id="p-nosotros" class="pg">
+  <div class="banner">
+    <div class="mx">
+      <span class="cap">Quiénes somos</span>
+      <h1 class="tit-lg">Nosotros</h1>
+      <div class="bc"><span class="bc-l" onclick="ir('inicio')">Inicio</span><span style="color:var(--g4)">›</span><span style="color:var(--g2)">Nosotros</span></div>
+    </div>
+  </div>
+
+  <div class="nos-sec">
+    <div class="nos-img"><div class="iph" style="height:100%;background:linear-gradient(155deg,#c8d4d8 0%,#a0b4bc 100%);"><span class="iph-t">Foto de obra</span></div></div>
+    <div class="nos-txt">
+      <span class="cap">Nuestra razón de ser</span>
+      <h2 class="tit-lg">Misión</h2>
+      <p class="txt">En Codimsur seguimos trabajando para ofrecer soluciones integrales y especializadas, siempre con un enfoque en la calidad y la sostenibilidad.</p>
+      <p class="txt">Agradecemos la confianza y el apoyo de nuestros clientes, socios y empleados, y estamos entusiasmados por seguir construyendo un futuro más prometedor juntos.</p>
+      <p class="txt">Nuestro equipo multidisciplinario trabaja con estándares internacionales, priorizando la seguridad, el cuidado del medio ambiente y la innovación en cada proyecto.</p>
+    </div>
+  </div>
+
+  <div class="nos-vision-sec">
+    <div class="nos-vision-txt">
+      <span class="cap">Hacia dónde vamos</span>
+      <h2 class="tit-lg">Visión</h2>
+      <p class="txt">Ser una empresa reconocida por la excelencia en sus trabajos, bajo estándares de calidad, seguridad y medio ambiente, actuando con legalidad con todas nuestras partes.</p>
+      <p class="txt">Ser la empresa referente en el rubro de la ingeniería y la construcción a nivel nacional e internacional, con impacto positivo en las comunidades donde operamos.</p>
+      <button class="b-solid" onclick="ir('contacto')" style="margin-top:2rem;align-self:flex-start;">Trabajemos juntos →</button>
+    </div>
+    <div class="nos-vision-img"><div class="iph" style="height:100%;background:linear-gradient(155deg,#c8d4c8 0%,#a0b4a0 100%);"><span class="iph-t">Foto de equipo</span></div></div>
+  </div>
+
+  <div class="nos-vals">
+    <div class="nos-vals-head">
+      <div><span class="cap">Lo que nos define</span><h2 class="tit-lg" style="margin-top:0.5rem;">Nuestros valores</h2></div>
+      <p class="txt" style="max-width:320px;">Principios que guían cada decisión y cada proyecto.</p>
+    </div>
+    <div class="vals-grid">
+      <div class="val"><div class="val-n">01</div><div class="val-tit">Calidad</div><p class="val-desc">Procesos certificados bajo normas internacionales ISO en cada etapa de nuestros proyectos.</p></div>
+      <div class="val"><div class="val-n">02</div><div class="val-tit">Seguridad</div><p class="val-desc">Cero accidentes como objetivo permanente. Protegemos a nuestro equipo y a las comunidades.</p></div>
+      <div class="val"><div class="val-n">03</div><div class="val-tit">Sostenibilidad</div><p class="val-desc">Respeto por el medio ambiente en cada obra, cumpliendo con la normativa ambiental vigente.</p></div>
+      <div class="val"><div class="val-n">04</div><div class="val-tit">Integridad</div><p class="val-desc">Transparencia y legalidad en todas nuestras operaciones y relaciones comerciales.</p></div>
+    </div>
+  </div>
+
+  <div class="camp-sec">
+    <div class="camp-head">
+      <div><span class="cap">Responsabilidad social</span><h2 class="tit-lg" style="margin-top:0.5rem;">Nuestras campañas</h2></div>
+      <p class="txt" style="max-width:300px;">Compromiso con el desarrollo sostenible y el bienestar de las comunidades.</p>
+    </div>
+    <div class="camp-grid">
+      <div class="camp-item"><div class="camp-bg cb1"></div><div class="camp-ov"></div><div class="camp-lbl">Día de la Mujer 2024</div></div>
+      <div class="camp-item"><div class="camp-bg cb2"></div><div class="camp-ov"></div><div class="camp-lbl">Seguridad en obra</div></div>
+      <div class="camp-item"><div class="camp-bg cb3"></div><div class="camp-ov"></div><div class="camp-lbl">Medio ambiente</div></div>
+      <div class="camp-item"><div class="camp-bg cb4"></div><div class="camp-ov"></div><div class="camp-lbl">Comunidad</div></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-g">
+      <div class="f-brand"><div class="fn">CODIMSUR</div><div class="fs2">Ingeniería & Construcción</div><p>Empresa contratista especializada en construcción e ingeniería.</p></div>
+      <div class="f-col"><h5>Páginas</h5><ul><li><a onclick="ir('inicio')">Inicio</a></li><li><a onclick="ir('nosotros')">Nosotros</a></li><li><a onclick="ir('proyectos')">Proyectos</a></li><li><a onclick="ir('servicios')">Servicios</a></li></ul></div>
+      <div class="f-col"><h5>Servicios</h5><ul><li><a>Obras civiles</a></li><li><a>Electrificaciones</a></li></ul></div>
+      <div class="f-col"><h5>Contacto</h5><ul><li><a>Arequipa, Perú</a></li><li><a>contacto@codimsur.net</a></li></ul></div>
+    </div>
+    <div class="footer-bot"><span>© 2025 Codimsur S.R.L.</span><div class="f-iso"><span>ISO 14001:2015</span><span>ISO 37001:2016</span></div></div>
+  </footer>
+</div>
+
+<!-- =============================================
+     PROYECTOS
+============================================= -->
+<div id="p-proyectos" class="pg">
+  <div class="banner">
+    <div class="mx">
+      <span class="cap">Portafolio</span>
+      <h1 class="tit-lg">Proyectos</h1>
+      <p class="txt" style="margin-top:0.4rem;">Obras ejecutadas con excelencia en todo el Perú.</p>
+      <div class="bc"><span class="bc-l" onclick="ir('inicio')">Inicio</span><span style="color:var(--g4)">›</span><span style="color:var(--g2)">Proyectos</span></div>
+    </div>
+  </div>
+
+  <div class="pfiltros">
+    <div class="pfiltros-in">
+      <button class="fb on" onclick="filtrar(this,'todos')">Todos</button>
+      <button class="fb" onclick="filtrar(this,'civil')">Obras civiles</button>
+      <button class="fb" onclick="filtrar(this,'electro')">Electrificaciones</button>
+    </div>
+  </div>
+
+  <div class="pgaleria">
+    <div class="pgrid">
+
+      <div class="pc" data-cat="civil">
+        <div class="pc-img"><div class="pc-img-bg bg-p1"><div class="iph"><span class="iph-t">Imagen</span></div></div><div class="pc-cat-tag">Obras civiles</div></div>
+        <div class="pc-body">
+          <div class="pc-nm">Mejoramiento de los Servicios del Comedor Universitario — UNSA Arequipa</div>
+          <p class="pc-desc">Construcción y equipamiento del comedor universitario, mejorando la capacidad y calidad del servicio para la comunidad estudiantil.</p>
+          <div class="pc-tags"><span class="ptag">Arequipa</span><span class="ptag">Educación</span><span class="ptag">Obra pública</span></div>
+        </div>
+      </div>
+
+      <div class="pc" data-cat="electro">
+        <div class="pc-img"><div class="pc-img-bg bg-p2"><div class="iph"><span class="iph-t">Imagen</span></div></div><div class="pc-cat-tag">Electrificación</div></div>
+        <div class="pc-body">
+          <div class="pc-nm">Renovación LMT y RP TA-06, Tramo Set Tamburco-Sotapa y Pichiupata</div>
+          <p class="pc-desc">Renovación de líneas de media tensión para mejorar la calidad y continuidad del servicio eléctrico en la región de Apurímac.</p>
+          <div class="pc-tags"><span class="ptag">Apurímac</span><span class="ptag">Media tensión</span><span class="ptag">Electro Sur</span></div>
+        </div>
+      </div>
+
+      <div class="pc" data-cat="electro">
+        <div class="pc-img"><div class="pc-img-bg bg-p3"><div class="iph"><span class="iph-t">Imagen</span></div></div><div class="pc-cat-tag">Electrificación</div></div>
+        <div class="pc-body">
+          <div class="pc-nm">Mejoramiento del Nivel de Tensión de 10kV a 22.9kV — Alimentador Las Flores, Cayma</div>
+          <p class="pc-desc">Modernización del sistema eléctrico en el distrito de Cayma, incrementando la tensión para mejorar la eficiencia en la distribución.</p>
+          <div class="pc-tags"><span class="ptag">Arequipa</span><span class="ptag">Alta tensión</span><span class="ptag">SEAL</span></div>
+        </div>
+      </div>
+
+      <div class="pc" data-cat="electro">
+        <div class="pc-img"><div class="pc-img-bg bg-p4"><div class="iph"><span class="iph-t">Imagen</span></div></div><div class="pc-cat-tag">Electrificación</div></div>
+        <div class="pc-body">
+          <div class="pc-nm">Electrificación de las Localidades del Sauce, Cruz Baja, Vista Florida, Las Mercedes y otras</div>
+          <p class="pc-desc">Proyecto de electrificación rural que llevó el servicio eléctrico a múltiples comunidades, mejorando la calidad de vida de sus habitantes.</p>
+          <div class="pc-tags"><span class="ptag">Rural</span><span class="ptag">Comunidades</span><span class="ptag">Electrificación</span></div>
+        </div>
+      </div>
+
+      <div class="pc" data-cat="civil">
+        <div class="pc-img"><div class="pc-img-bg bg-p5"><div class="iph"><span class="iph-t">Imagen</span></div></div><div class="pc-cat-tag">Obras civiles</div></div>
+        <div class="pc-body">
+          <div class="pc-nm">Mejoramiento del Servicio Educativo en la I.E. San Agustín de Hunter — Jacobo Hunter</div>
+          <p class="pc-desc">Construcción de nuevas aulas y servicios para mejorar la infraestructura educativa del distrito de Jacobo Hunter en Arequipa.</p>
+          <div class="pc-tags"><span class="ptag">Arequipa</span><span class="ptag">Educación</span><span class="ptag">Infraestructura</span></div>
+        </div>
+      </div>
+
+      <div class="pc" data-cat="civil">
+        <div class="pc-img"><div class="pc-img-bg bg-p6"><div class="iph"><span class="iph-t">Imagen</span></div></div><div class="pc-cat-tag">Obras civiles</div></div>
+        <div class="pc-body">
+          <div class="pc-nm">Mejoramiento del Servicio Educativo en la I.E. Nuestra Señora de Fátima — Cerro Colorado</div>
+          <p class="pc-desc">Ampliación de infraestructura educativa incluyendo nuevos pabellones, laboratorios y áreas deportivas para la comunidad.</p>
+          <div class="pc-tags"><span class="ptag">Arequipa</span><span class="ptag">Educación</span><span class="ptag">Cerro Colorado</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-g">
+      <div class="f-brand"><div class="fn">CODIMSUR</div><div class="fs2">Ingeniería & Construcción</div><p>Empresa contratista especializada en construcción e ingeniería.</p></div>
+      <div class="f-col"><h5>Páginas</h5><ul><li><a onclick="ir('inicio')">Inicio</a></li><li><a onclick="ir('nosotros')">Nosotros</a></li><li><a onclick="ir('proyectos')">Proyectos</a></li><li><a onclick="ir('servicios')">Servicios</a></li></ul></div>
+      <div class="f-col"><h5>Servicios</h5><ul><li><a>Obras civiles</a></li><li><a>Electrificaciones</a></li></ul></div>
+      <div class="f-col"><h5>Contacto</h5><ul><li><a>Arequipa, Perú</a></li><li><a>contacto@codimsur.net</a></li></ul></div>
+    </div>
+    <div class="footer-bot"><span>© 2025 Codimsur S.R.L.</span><div class="f-iso"><span>ISO 14001:2015</span><span>ISO 37001:2016</span></div></div>
+  </footer>
+</div>
+
+<!-- =============================================
+     SERVICIOS
+============================================= -->
+<div id="p-servicios" class="pg">
+  <div class="banner">
+    <div class="mx">
+      <span class="cap">Especialización</span>
+      <h1 class="tit-lg">Servicios</h1>
+      <div class="bc"><span class="bc-l" onclick="ir('inicio')">Inicio</span><span style="color:var(--g4)">›</span><span style="color:var(--g2)">Servicios</span></div>
+    </div>
+  </div>
+
+  <div class="srv-intro-sec">
+    <div class="srv-intro-img"><div class="iph" style="height:100%;"><span class="iph-t">Foto de obra</span></div></div>
+    <div class="srv-intro-txt">
+      <span class="cap">Nuestra especialidad</span>
+      <h2 class="tit-lg">Soluciones integrales de ingeniería</h2>
+      <p class="txt">Nos especializamos en dos grandes líneas de servicio complementarias para ofrecer soluciones completas de ingeniería y construcción a nuestros clientes del sector público y privado.</p>
+      <p class="txt">Cada proyecto es gestionado por un equipo técnico especializado, garantizando el cumplimiento de plazos, presupuestos y los más altos estándares de calidad y seguridad.</p>
+      <button class="b-solid" onclick="ir('contacto')" style="margin-top:1.5rem;align-self:flex-start;">Solicitar cotización →</button>
+    </div>
+  </div>
+
+  <section class="srv-det">
+    <div class="srv-blk">
+      <div class="sblk-h"><div class="sblk-num">01</div><div class="sblk-nom">Obras Civiles</div><div class="sblk-cat">Construcción</div></div>
+      <div class="sblk-body">
+        <p class="txt">Ejecutamos obras de construcción civil de gran envergadura para el sector público y privado, con maquinaria propia y personal técnico calificado bajo normas internacionales.</p>
+        <p class="txt">Nuestra experiencia abarca edificaciones educativas y de salud, infraestructura urbana y obras de saneamiento.</p>
+        <div class="sblk-items">
+          <div class="sblk-item"><span class="sblk-chk">✓</span>Edificaciones educativas y de salud</div>
+          <div class="sblk-item"><span class="sblk-chk">✓</span>Infraestructura vial y pavimentación</div>
+          <div class="sblk-item"><span class="sblk-chk">✓</span>Obras de saneamiento y agua potable</div>
+          <div class="sblk-item"><span class="sblk-chk">✓</span>Habilitaciones urbanas</div>
+          <div class="sblk-item"><span class="sblk-chk">✓</span>Edificios institucionales</div>
+          <div class="sblk-item"><span class="sblk-chk">✓</span>Supervisión y control de calidad</div>
+        </div>
+      </div>
+    </div>
+    <div class="srv-blk">
+      <div class="sblk-h"><div class="sblk-num">02</div><div class="sblk-nom">Electrificaciones</div><div class="sblk-cat">Energía eléctrica</div></div>
+      <div class="sblk-body">
+        <p class="txt">Diseñamos, instalamos y ponemos en operación sistemas eléctricos de media y baja tensión para concesionarias como SEAL y Electro Sur Este.</p>
+        <p class="txt">Nuestra experiencia en electrificación rural y urbana nos posiciona como un socio confiable para proyectos de modernización en el sur del Perú.</p>
+        <div class="sblk-items">
+          <div class="sblk-item"><span class="sblk-chk">✓</span>Redes de media tensión (MT)</div>
+          <div class="sblk-item"><span class="sblk-chk">✓</span>Redes de baja tensión (BT)</div>
+          <div class="sblk-item"><span class="sblk-chk">✓</span>Subestaciones de transformación</div>
+          <div class="sblk-item"><span class="sblk-chk">✓</span>Electrificación rural</div>
+          <div class="sblk-item"><span class="sblk-chk">✓</span>Iluminación pública</div>
+          <div class="sblk-item"><span class="sblk-chk">✓</span>Líneas de transmisión</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-g">
+      <div class="f-brand"><div class="fn">CODIMSUR</div><div class="fs2">Ingeniería & Construcción</div><p>Empresa contratista especializada.</p></div>
+      <div class="f-col"><h5>Páginas</h5><ul><li><a onclick="ir('inicio')">Inicio</a></li><li><a onclick="ir('nosotros')">Nosotros</a></li><li><a onclick="ir('proyectos')">Proyectos</a></li><li><a onclick="ir('servicios')">Servicios</a></li></ul></div>
+      <div class="f-col"><h5>Servicios</h5><ul><li><a>Obras civiles</a></li><li><a>Electrificaciones</a></li></ul></div>
+      <div class="f-col"><h5>Contacto</h5><ul><li><a>Arequipa, Perú</a></li><li><a>contacto@codimsur.net</a></li></ul></div>
+    </div>
+    <div class="footer-bot"><span>© 2025 Codimsur S.R.L.</span><div class="f-iso"><span>ISO 14001:2015</span><span>ISO 37001:2016</span></div></div>
+  </footer>
+</div>
+
+<!-- =============================================
+     SISTEMAS DE GESTIÓN
+============================================= -->
+<div id="p-sistemas" class="pg">
+  <div class="banner">
+    <div class="mx">
+      <span class="cap">Estándares internacionales</span>
+      <h1 class="tit-lg">Sistemas de gestión</h1>
+      <div class="bc"><span class="bc-l" onclick="ir('inicio')">Inicio</span><span style="color:var(--g4)">›</span><span style="color:var(--g2)">Sistemas de gestión</span></div>
+    </div>
+  </div>
+
+  <div class="sg-intro-sec">
+    <div class="sg-intro-grid">
+      <div class="sg-intro-t">
+        <span class="cap">Por qué importa</span>
+        <h2 class="tit-lg">Gestión certificada</h2>
+        <p class="txt">Contamos con certificaciones internacionales que garantizan la calidad de nuestros procesos y nuestro compromiso con el medio ambiente, la integridad y la buena gobernanza corporativa.</p>
+        <p class="txt">Estos certificados son el respaldo objetivo de nuestro compromiso con la excelencia y la transparencia en cada proyecto.</p>
+      </div>
+      <div class="sg-iso-list">
+        <div class="sg-iso-row"><div class="sg-iso-ico">🌿</div><div><h5>ISO 14001:2015</h5><p>Sistema de Gestión Ambiental — compromiso con el cuidado del medio ambiente</p></div></div>
+        <div class="sg-iso-row"><div class="sg-iso-ico">⚖️</div><div><h5>ISO 37001:2016</h5><p>Sistema de Gestión Antisoborno — transparencia e integridad en todas las operaciones</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sg-certs-sec">
+    <div class="sg-sec-head"><div><span class="cap">Documentos oficiales</span><h2 class="tit-md" style="margin-top:0.4rem;">Certificaciones ISO</h2></div></div>
+    <div class="sg-certs-grid">
+      <div class="sg-crd"><div class="sg-crd-top"><div class="sg-crd-ico">🌿</div></div><div class="sg-crd-body"><div class="sg-crd-tit">ISO 14001:2015</div><div class="sg-crd-emp">Codimsur S.R.L.</div><p class="sg-crd-desc">Sistema de Gestión Ambiental. Compromiso con el cuidado y la protección del medio ambiente.</p><button class="sg-crd-dl">↓ Descargar certificado</button></div></div>
+      <div class="sg-crd"><div class="sg-crd-top"><div class="sg-crd-ico">🌿</div></div><div class="sg-crd-body"><div class="sg-crd-tit">ISO 14001:2015</div><div class="sg-crd-emp">Empresa hermana S.R.L.</div><p class="sg-crd-desc">Sistema de Gestión Ambiental. Compromiso con el cuidado y la protección del medio ambiente.</p><button class="sg-crd-dl">↓ Descargar certificado</button></div></div>
+      <div class="sg-crd"><div class="sg-crd-top"><div class="sg-crd-ico">⚖️</div></div><div class="sg-crd-body"><div class="sg-crd-tit">ISO 37001:2016</div><div class="sg-crd-emp">Codimsur S.R.L.</div><p class="sg-crd-desc">Sistema de Gestión Antisoborno. Transparencia e integridad en todas nuestras operaciones.</p><button class="sg-crd-dl">↓ Descargar certificado</button></div></div>
+      <div class="sg-crd"><div class="sg-crd-top"><div class="sg-crd-ico">⚖️</div></div><div class="sg-crd-body"><div class="sg-crd-tit">ISO 37001:2016</div><div class="sg-crd-emp">Empresa hermana S.R.L.</div><p class="sg-crd-desc">Sistema de Gestión Antisoborno. Transparencia e integridad en todas nuestras operaciones.</p><button class="sg-crd-dl">↓ Descargar certificado</button></div></div>
+    </div>
+    <div class="sg-sec-head" style="margin-top:0;"><div><span class="cap">Documentos internos</span><h2 class="tit-md" style="margin-top:0.4rem;">Políticas</h2></div></div>
+    <div class="sg-pols-grid">
+      <div class="pol"><div><h4>Política del Sistema Integrado de Gestión</h4><p>Codimsur S.R.L. — Documento oficial vigente</p></div><button class="b-solid" style="white-space:nowrap;font-size:0.68rem;padding:0.65rem 1.25rem;">↓ Descargar</button></div>
+      <div class="pol"><div><h4>Política del Sistema Integrado de Gestión</h4><p>Empresa hermana S.R.L. — Documento oficial vigente</p></div><button class="b-solid" style="white-space:nowrap;font-size:0.68rem;padding:0.65rem 1.25rem;">↓ Descargar</button></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-g">
+      <div class="f-brand"><div class="fn">CODIMSUR</div><div class="fs2">Ingeniería & Construcción</div><p>Empresa contratista especializada.</p></div>
+      <div class="f-col"><h5>Páginas</h5><ul><li><a onclick="ir('inicio')">Inicio</a></li><li><a onclick="ir('nosotros')">Nosotros</a></li><li><a onclick="ir('proyectos')">Proyectos</a></li><li><a onclick="ir('servicios')">Servicios</a></li></ul></div>
+      <div class="f-col"><h5>Certificaciones</h5><ul><li><a>ISO 14001:2015</a></li><li><a>ISO 37001:2016</a></li></ul></div>
+      <div class="f-col"><h5>Contacto</h5><ul><li><a>Arequipa, Perú</a></li><li><a>contacto@codimsur.net</a></li></ul></div>
+    </div>
+    <div class="footer-bot"><span>© 2025 Codimsur S.R.L.</span><div class="f-iso"><span>ISO 14001:2015</span><span>ISO 37001:2016</span></div></div>
+  </footer>
+</div>
+
+<!-- =============================================
+     CONTACTO
+============================================= -->
+<div id="p-contacto" class="pg">
+  <div class="banner">
+    <div class="mx">
+      <span class="cap">Hablemos</span>
+      <h1 class="tit-lg">Contacto</h1>
+      <div class="bc"><span class="bc-l" onclick="ir('inicio')">Inicio</span><span style="color:var(--g4)">›</span><span style="color:var(--g2)">Contacto</span></div>
+    </div>
+  </div>
+
+  <section class="ct-sec">
+    <div class="ct-grid">
+      <div class="ct-l">
+        <span class="cap">Escríbanos</span>
+        <h2 class="tit-lg">¿Tiene un proyecto en mente?</h2>
+        <p class="txt">Cuéntenos los detalles y nuestro equipo técnico le enviará una propuesta personalizada a la brevedad. Respondemos en menos de 24 horas hábiles.</p>
+        <div class="ct-items">
+          <div class="ct-it"><div class="ct-ico">📍</div><div><div class="ct-ilbl">Oficina principal</div><div class="ct-ival">Arequipa, Perú<br>Dirección completa aquí</div></div></div>
+          <div class="ct-it"><div class="ct-ico">📞</div><div><div class="ct-ilbl">Teléfono</div><div class="ct-ival">+51 XXX XXX XXX</div></div></div>
+          <div class="ct-it"><div class="ct-ico">✉️</div><div><div class="ct-ilbl">Correo electrónico</div><div class="ct-ival">contacto@codimsur.net</div></div></div>
+        </div>
+        <div class="ct-iso-blk">
+          <p>Empresa certificada bajo normas internacionales:</p>
+          <div class="ct-chips"><span class="ct-chip">ISO 14001:2015</span><span class="ct-chip">ISO 37001:2016</span></div>
+        </div>
+      </div>
+
+      <div class="ct-form">
+        <div class="ctf-tit">Envíenos un mensaje</div>
+        <div class="ctf-sub">Respondemos en menos de 24 horas hábiles</div>
+        <div class="f-sep"></div>
+        <form onsubmit="return false;">
+          <div class="frow">
+            <div><label class="fl">Nombre completo *</label><input class="fi" type="text" placeholder="Juan García"></div>
+            <div><label class="fl">Empresa</label><input class="fi" type="text" placeholder="Mi Empresa S.A."></div>
+          </div>
+          <div class="frow">
+            <div><label class="fl">Correo electrónico *</label><input class="fi" type="email" placeholder="juan@empresa.com"></div>
+            <div><label class="fl">Teléfono</label><input class="fi" type="tel" placeholder="+51 XXX XXX XXX"></div>
+          </div>
+          <div class="fg"><label class="fl">Tipo de proyecto *</label>
+            <select class="fsl">
+              <option value="">Seleccione una opción</option>
+              <option>Obras civiles</option>
+              <option>Electrificaciones</option>
+              <option>Consultoría técnica</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="fg"><label class="fl">Descripción del proyecto *</label><textarea class="fta" placeholder="Cuéntenos su proyecto: tipo de obra, ubicación, plazos estimados..."></textarea></div>
+          <p class="f-nota">* Campos obligatorios. Sus datos serán tratados con confidencialidad y no serán compartidos con terceros.</p>
+          <button type="submit" class="btn-enviar">Enviar consulta →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-g">
+      <div class="f-brand"><div class="fn">CODIMSUR</div><div class="fs2">Ingeniería & Construcción</div><p>Empresa contratista especializada en construcción e ingeniería.</p></div>
+      <div class="f-col"><h5>Páginas</h5><ul><li><a onclick="ir('inicio')">Inicio</a></li><li><a onclick="ir('nosotros')">Nosotros</a></li><li><a onclick="ir('proyectos')">Proyectos</a></li><li><a onclick="ir('servicios')">Servicios</a></li><li><a onclick="ir('sistemas')">Sistemas de gestión</a></li></ul></div>
+      <div class="f-col"><h5>Servicios</h5><ul><li><a>Obras civiles</a></li><li><a>Electrificaciones</a></li></ul></div>
+      <div class="f-col"><h5>Contacto</h5><ul><li><a>Arequipa, Perú</a></li><li><a>contacto@codimsur.net</a></li></ul></div>
+    </div>
+    <div class="footer-bot"><span>© 2025 Codimsur S.R.L. — Todos los derechos reservados</span><div class="f-iso"><span>ISO 14001:2015</span><span>ISO 37001:2016</span></div></div>
+  </footer>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var nl = document.getElementById('nl-inicio');
+    if (nl) nl.classList.add('on');
+  });
+</script>
+</body>
+</html>
